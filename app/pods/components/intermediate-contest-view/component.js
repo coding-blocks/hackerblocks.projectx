@@ -84,7 +84,8 @@ export default class IntermediateContestComponent extends Component {
       const cb_auth = this.getCookieValue('cb_auth')
       const contestId = this.contest.id
       const contents = yield this.contest.contents
-      const contentId = contents.length > 0 ? contents[0].get('id') : null
+      const firstContent = contents.objectAt(0)
+      const contentId = firstContent ? firstContent.get('id') : null
       console.log('contentId', contentId)
       if (this.contest.environment) {
         if (!contentId) { throw new Error('No contentId found for the contest.') }
