@@ -7,10 +7,10 @@
 </div>
 
 {{#if contest.max_attempts}}
-  <IntermediateContestView 
-    @nextRoute={{nextRoute}} 
+  <IntermediateContestView
+    @nextRoute={{nextRoute}}
     @handleUnverifiedEmail={{handleUnverifiedEmail}}
-    @onAfterCreate={{onAfterCreate}} 
+    @onAfterCreate={{onAfterCreate}}
     @contest={{contest}}
     @monitorerError={{monitorerError}} />
 {{else}}
@@ -45,8 +45,8 @@
       </div>
       <div class="border-card mt-4">
         <div class="right-input">
-          <Input 
-            class="input-text input-text--non-rounded" 
+          <Input
+            class="input-text input-text--non-rounded"
             placeholder="Search problems by name"
             @enter={{action (mut q)}}
             @type="text"
@@ -64,8 +64,8 @@
           @route='contests.contest.content'
           @filter={{filter}}
           @filterRelationships={{filterRelationships}} as |contents|>
-          <PaginationPill 
-            @pagination={{contents.meta.pagination}} 
+          <PaginationPill
+            @pagination={{contents.meta.pagination}}
             @setOffset={{action (mut offset)}} />
           </Contest::ContestContentList>
       </div>
@@ -76,16 +76,16 @@
         @status={{status}}
         @changeStatusFilter={{action (mut status)}}
         @difficulty={{difficulty}}
-        @changeDifficultyFilter={{action (mut difficulty)}} 
+        @changeDifficultyFilter={{action (mut difficulty)}}
         @tags={{tags}}
         @changeTagsFilter={{action (mut tags)}} />
       {{#if contest.controlFlags.show-leaderboard}}
         <div class="border-card py-5 mt-4 p-0">
-          <LeaderboardView
+          <!--<LeaderboardView
             @title ='leaderboard'
             @for = 'contest'
             @theme = 'orange'
-            @contestId = {{contest.id}} />    
+            @contestId = {{contest.id}} />    -->
         </div>
       {{/if}}
     </div>
