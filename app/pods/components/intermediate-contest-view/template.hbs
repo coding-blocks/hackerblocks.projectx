@@ -129,15 +129,15 @@
 
 <div class="row">
   {{#if showLeaderboard}}
-    <div class="col-md-6">
+    <!--<div class="col-md-6">
       <div class="border-card py-5 mt-4 p-0">
         <LeaderboardView
           @title ='leaderboard'
           @for = 'contest'
           @theme = 'purple'
-          @contestId = {{contest.id}} />    
+          @contestId = {{contest.id}} />
       </div>
-    </div>
+    </div>-->
   {{/if}}
   <div class="col-md-{{if showLeaderboard "6" "12"}}">
     <div class="font-xs mt-5">
@@ -167,7 +167,7 @@
           <span class="red">
             {{#each createAttemptTask.lastErrored.error.errors as |error|}}
               <p>
-                {{error.detail}}  
+                {{error.detail}}
               </p>
             {{/each}}
             <p>
@@ -181,14 +181,14 @@
           {{#if createAttemptTask.isRunning}}
             <div class="py-5">Starting Your Contest <span class="dot-loader"></span></div>
           {{else}}
-            <button  
+            <button
                 class="button-dashed button-orange font-sm extra-bold mr-2"
                 {{action (mut showStartDialog) false}} >
                 <i class="fas fa-arrow-left mr-3"></i>
                 <span class="d-sm-inline d-none">Take me back</span>
                 <span class="d-sm-none d-inline">Back</span>
               </button>
-              <button 
+              <button
                 class="button-solid button-orange font-sm extra-bold ml-2"
                 {{action (perform createAttemptTask)}}>
                 <span class="d-sm-inline d-none">Yes, start with my test</span>
