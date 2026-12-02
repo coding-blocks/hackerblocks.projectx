@@ -10,7 +10,7 @@ export default class PracticeContestCard extends Component {
   @alias('fetchLevelTask.lastSuccessful.value') currentLevel
 
   didReceiveAttrs() {
-    this.fetchLevelTask.perform()
+    // this.fetchLevelTask.perform()
     if(this.showProblem){
       this.fetchNextProblemTask.perform()
     }
@@ -36,11 +36,11 @@ export default class PracticeContestCard extends Component {
       contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
       data: {
         filter: {
-          contest_id: this.practice.belongsTo('contest').id() 
+          contest_id: this.practice.belongsTo('contest').id()
         }
-      }  
+      }
     })
-    
+
     this.store.pushPayload(payload)
     const content = this.store.peekRecord('content', payload.data.id)
     this.set('content', content)
