@@ -9,7 +9,7 @@ export default class LevelView extends Component {
   @alias('fetchLevelTask.lastSuccessful.value') levels
 
   didReceiveAttrs() {
-    this.fetchLevelTask.perform()
+    // this.fetchLevelTask.perform()
   }
 
   @computed('levels')
